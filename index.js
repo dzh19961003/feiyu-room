@@ -341,6 +341,23 @@ export function apply(ctx, config) {
     }
   }
 
+  // A reload (install / update / disable) disposes this instance in the middle
+  // of a turn: bank what that turn already cost, so the next instance — which
+  // never sees those messages — does not quietly lose the money.
+  ctx.effect(() => ctx.on('dispose', () => {
+    let carried = 0
+    for (const cost of pendingCost.values()) carried += cost
+    pendingCost.clear()
+    if (carried <= 0) return
+    rollDay()
+    spend.last = carried
+    spend.today += carried
+    spend.total += carried
+    spend.turns += 1
+    saveSpend()
+    diag('spend: +' + carried.toFixed(4) + ' banked on dispose  total ' + spend.total.toFixed(4))
+  }))
+
   // ---- work variant: typing at the desk vs eating rice at the desk ----------
   // While work is running: a tool call in flight means "working" (typing),
   // otherwise "thinking" (eating), with a 3s minimum hold and a 5-10s random
