@@ -25,7 +25,7 @@ DSH 的插件管理器只接受这几种安装来源：**git 仓库地址**、**
    https://github.com/dzh19961003/feiyu-room
    ```
 
-   想锁定版本可以在后面加 tag，例如 `https://github.com/dzh19961003/feiyu-room#v1.0.0`
+   想锁定版本可以在后面加 tag，例如 `https://github.com/dzh19961003/feiyu-room#v1.0.0`（仓库已打 `v1.0.0` 标签，需要它已经推送到 GitHub；没推就用不带 tag 的地址）
 3. 装完回到对话页**刷新一次页面**（F5），右下角出现小屋即成功
 
 > 这条路要求机器上装了 Git（`git` 要在 PATH 里），DSH 会用 pnpm 通过 git 拉取仓库。
