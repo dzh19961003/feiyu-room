@@ -1,0 +1,38 @@
+{
+  "name": "feiyu-room",
+  "version": "1.0.0",
+  "description": "Feiyu Room: a whale girl's mini bedroom that types while the harness works and sleeps when it is idle.",
+  "type": "module",
+  "license": "MIT",
+  "author": "dzh19961003",
+  "homepage": "https://github.com/dzh19961003/feiyu-room#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dzh19961003/feiyu-room.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dzh19961003/feiyu-room/issues"
+  },
+  "keywords": ["dsh", "dsh-plugin", "desktop-pet"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/*"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
